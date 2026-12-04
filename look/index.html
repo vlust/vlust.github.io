@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The look · every piece once</title>
+  <meta name="description" content="The reference page of the look: each component of look.css and look.js, shown once, with the classes that make it.">
+  <script>
+    try { var t = localStorage.getItem("pf-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="stylesheet" href="look.css">
+  <style>
+    /* Only for this page: the name of a piece, set above it. */
+    .piece { margin:56px 0 14px; display:flex; flex-wrap:wrap; gap:8px 14px; align-items:baseline; }
+    .piece b { font:650 22px var(--sans); letter-spacing:-.015em; color:var(--ink-strong); }
+    .piece code { color:var(--muted); }
+    .swatches { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px; padding:1px; overflow:hidden; }
+    .swatches div { background:var(--paper); padding:14px 16px; font:500 12px/1.5 var(--mono); box-shadow:0 0 0 1px var(--line); }
+    .swatches i { display:block; height:26px; margin-bottom:10px; border:1px solid var(--line); }
+  </style>
+</head>
+<body>
+
+<header class="top">
+  <a class="mark" href="../index.html">The look</a>
+  <nav class="top-nav" aria-label="Sections">
+    <a href="#s1">Page</a>
+    <a href="#s2">Figures</a>
+    <a href="#s3">Code</a>
+    <a href="#s4">Pieces</a>
+    <a href="#s5">Drawings</a>
+  </nav>
+  <a class="source in" href="../index.html">Writing</a>
+  <button id="theme" type="button" aria-label="Switch to light theme" title="Switch to light theme"><svg class="theme-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1M8 14v1M1 8h1M14 8h1M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1"/></svg><svg class="theme-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7Z"/></svg></button>
+</header>
+
+<nav class="thread" aria-hidden="true"><div class="thread-line"><i id="thread-fill"></i></div><ol id="thread-nodes"></ol></nav>
+
+<main id="top">
+
+<section class="hero wrap">
+  <p class="kicker">look.css · look.js</p>
+  <h1>Every piece,<br>once.</h1>
+  <div class="hero-cols">
+    <p class="lede">Black ground, white ink, visible 1 px lines, no curves in the interface. This page shows each component of the look with the classes that make it.</p>
+    <p class="lede dim">A page links <code>look.css</code> and <code>look.js</code>, and keeps what only it has in a file of its own. What it follows is plated: <b class="plate">FV-201</b>.</p>
+  </div>
+</section>
+
+<!-- ───────────────────────────── 01 ───────────────────────────── -->
+<section class="step wrap" id="s1" data-name="Page">
+  <header class="step-head">
+    <p class="kicker"><span class="num">01</span>The page</p>
+    <h2>A section makes a claim. A figure shows it.</h2>
+    <p>A page is a <code>.hero</code>, then numbered <code>section.step</code> blocks, then an <code>.end</code>. Each step has a <code>.step-head</code> with a <code>.kicker</code>, a headline and a paragraph or two, then a <code>.fig</code>, then an <code>.after</code> line. <code>look.js</code> numbers the thread on the left, marks the section in the top bar and fills the status line from <code>data-name</code>.</p>
+  </header>
+
+  <p class="piece"><b>Colours</b><code>--run</code> <code>--orange</code> <code>--blue</code> <code>--ok</code> <code>--warn</code> <code>--fault</code></p>
+  <div class="swatches">
+    <div><i style="background:var(--run-fill)"></i>lime<br>what is followed</div>
+    <div><i style="background:var(--orange)"></i>orange<br>the first domain</div>
+    <div><i style="background:var(--blue)"></i>blue<br>the second domain</div>
+    <div><i style="background:var(--ok)"></i>mint<br>done, passed, added</div>
+    <div><i style="background:var(--warn)"></i>amber<br>needs a look, changed</div>
+    <div><i style="background:var(--fault)"></i>red<br>fault, removed</div>
+    <div><i style="background:var(--ink)"></i>ink</div>
+    <div><i style="background:var(--muted)"></i>muted</div>
+    <div><i style="background:var(--dim)"></i>dim</div>
+    <div><i style="background:var(--line)"></i>line</div>
+    <div><i style="background:var(--surface)"></i>surface</div>
+    <div><i style="background:var(--paper)"></i>paper</div>
+  </div>
+
+  <p class="piece"><b>A part</b><code>.part</code></p>
+  <p class="part" style="margin:0"><i class="sw or"></i><b>Part one · Control</b>A band that says which part of a long page starts here.</p>
+
+  <p class="piece"><b>What comes after a figure</b><code>.after</code> <code>.after.big</code> <code>.step-head.mid</code></p>
+  <p class="after" style="margin-top:0">A remark under a figure. Short, and in the muted ink.</p>
+  <p class="after big">The sentence a section is there for.</p>
+  <div class="step-head mid"><p>A paragraph between two figures of one section, in the full ink.</p></div>
+
+  <p class="piece"><b>Ways on</b><code>.go</code> <code>.go.ghost</code> <code>.out</code> <code>.up</code></p>
+  <p class="ways"><a class="go" href="#s2">The main way</a> <a class="go ghost out" href="https://github.com/vlust">Out of the site</a> <a class="go ghost up" href="#top">Back to the top</a> <button class="go" disabled>Done</button></p>
+
+  <p class="piece"><b>A list of pages</b><code>ol.posts</code></p>
+  <ol class="posts">
+    <li><a href="../index.html"><time>December 2026</time><div><b>A title that makes a claim.</b><span>One or two sentences on what the page is about.</span></div></a></li>
+  </ol>
+</section>
+
+<!-- ───────────────────────────── 02 ───────────────────────────── -->
+<section class="step wrap" id="s2" data-name="Figures">
+  <header class="step-head">
+    <p class="kicker"><span class="num">02</span>Figures</p>
+    <h2>A framed pane with registration marks.</h2>
+    <p>A <code>.fig</code> has a <code>.fig-bar</code> on top that names it and holds its controls. Its panes are tiled with <code>.split</code> on a one-pixel gap. A <code>.seg</code> picks one of a few states, <code>.tabs</code> picks one of a few things.</p>
+  </header>
+
+  <p class="piece"><b>Bar, key, hint, segment</b><code>.fig-bar</code> <code>.key</code> <code>.hint</code> <code>.seg</code></p>
+  <figure class="fig">
+    <div class="fig-bar"><span>plant.star</span><span class="grow"></span>
+      <span class="key"><i class="sw or"></i>First domain</span><span class="key"><i class="sw bl"></i>Second domain</span><span class="hint">Pick one</span>
+      <div class="seg" id="demo-seg" role="group" aria-label="State"><button type="button" data-v="A net" aria-pressed="true">A net</button><button type="button" data-v="A conductor">A conductor</button><button type="button" data-v="A termination">A termination</button></div></div>
+    <div class="fig-body split">
+      <div class="pad grid" style="min-height:120px"><code>.pad.grid</code> a pane on the dotted ground</div>
+      <div class="pad" id="demo-seg-out">A net</div>
+    </div>
+    <div class="term"><span class="prompt">$</span> pf build plant.star<br><span class="out">built 78 instances, 248 ports, 205 nets, 0 errors</span></div>
+  </figure>
+
+  <p class="piece"><b>Tabs</b><code>.tabs</code> <code>role="tab"</code></p>
+  <figure class="fig">
+    <div class="tabs" id="demo-tabs" role="tablist">
+      <button type="button" role="tab" data-v="0" aria-selected="true"><b>CAB-1</b><span>pf-cabinet</span></button>
+      <button type="button" role="tab" data-v="1"><b>W-FIELD-1</b><span>pf-harness</span></button>
+      <button type="button" role="tab" data-v="2"><b>The whole stand</b><span>bill of material</span></button>
+    </div>
+    <div class="pad"><table class="tbl"><tr><th>Wire</th><th>From</th><th>To</th><th class="num">Cut, mm</th></tr>
+      <tr><td>W12</td><td>K4:1</td><td>X1.4</td><td class="num">188.2</td></tr>
+      <tr class="on"><td>W13</td><td>K4:2</td><td>X1.5</td><td class="num">195.6</td></tr>
+      <tr class="new"><td>W14</td><td>K4:3</td><td>X1.6</td><td class="num">203.0</td></tr>
+      <tr class="more"><td colspan="4">and 26 more · <code>table.tbl</code>, <code>tr.on</code>, <code>tr.new</code>, <code>tr.more</code></td></tr></table></div>
+  </figure>
+
+  <p class="piece"><b>Two sides</b><code>.versus</code> <code>.before</code> <code>.now</code> <code>.count</code> <code>.checks</code></p>
+  <figure class="fig">
+    <div class="versus">
+      <div class="before"><p class="label">Before</p>
+        <ul class="checks"><li>has this<small>12 s</small></li><li class="fail">fails that<small>31 s</small></li><li class="open">leaves this open</li></ul>
+        <p class="count"><b>4</b> documents <b>3</b> engineers</p></div>
+      <div class="now"><p class="label">Now</p>
+        <ul class="checks"><li>has this</li><li>and that</li></ul>
+        <p class="count"><b>0</b> documents</p></div>
+    </div>
+  </figure>
+
+  <p class="piece"><b>Knobs and counts</b><code>.knobs</code> <code>dl.counts</code></p>
+  <figure class="fig">
+    <div class="fig-bar"><span>The same stand, other numbers</span></div>
+    <div class="knobs"><label><span>n_probes</span><input type="range" id="demo-k" min="1" max="8" value="3"><output id="demo-o">3</output></label></div>
+    <dl class="counts" id="demo-counts"></dl>
+  </figure>
+</section>
+
+<!-- ───────────────────────────── 03 ───────────────────────────── -->
+<section class="step wrap" id="s3" data-name="Code">
+  <header class="step-head">
+    <p class="kicker"><span class="num">03</span>Code</p>
+    <h2>The domain colours are the only colours in it.</h2>
+    <p><code>Look.code(el, lines)</code> sets a listing. A line is a string, or a string with a class (<code>add</code>, <code>del</code>, <code>chg</code>, <code>gap</code>, <code>hot</code>, <code>fade</code>) and a diagnosis. Inside a line, double brackets mark a span: <code>o</code> and <code>b</code> for the two domains, <code>h</code> for a plate, <code>x</code> and <code>w</code> for an error and a warning.</p>
+  </header>
+  <figure class="fig">
+    <div class="fig-body split">
+      <div class="file"><p class="file-name">plant.star<span>the design</span><b>2 lines added</b></p><pre class="code" id="demo-code"></pre></div>
+      <div class="file"><p class="file-name">out.csv<span>plain, no line numbers</span></p><pre class="code plain" id="demo-plain"></pre></div>
+    </div>
+    <div class="problems"><p class="err">cabinet.star:41 no port "out9" on K4<span class="who">electrical</span></p><p class="ok">0 problems after the fix<span class="who">ci</span></p></div>
+  </figure>
+
+  <p class="piece"><b>A conversation</b><code>.chat</code> <code>Look.chat(el, script)</code></p>
+  <figure class="fig">
+    <div class="fig-bar"><span>Said, run, made</span><span class="grow"></span><div class="seg"><button type="button" id="demo-replay">Replay</button></div></div>
+    <div class="chat" id="demo-chat" style="min-height:330px"></div>
+  </figure>
+</section>
+
+<!-- ───────────────────────────── 04 ───────────────────────────── -->
+<section class="step wrap" id="s4" data-name="Pieces">
+  <header class="step-head">
+    <p class="kicker"><span class="num">04</span>Pieces</p>
+    <h2>Small things a figure is built from.</h2>
+    <p>Each of these is a list or a definition list with one class on it.</p>
+  </header>
+
+  <p class="piece"><b>A chain</b><code>ol.chain</code> <code>li.on</code></p>
+  <figure class="fig"><ol class="chain" style="border-top:0"><li><span>K4 · out1</span></li><li><span>W13</span></li><li class="on"><span>X1.5</span></li><li><span>FV-201 · A1</span></li></ol></figure>
+
+  <p class="piece"><b>Stations</b><code>ol.travel</code></p>
+  <figure class="fig"><ol class="travel"><li><b>Design</b><span>hash <em>0c75115</em></span></li><li><b>Production</b><span>built from it</span></li><li><b>Test</b><span>runs tagged with it</span></li><li><b>Operation</b><span>and still known</span></li></ol></figure>
+
+  <p class="piece"><b>A loop</b><code>ol.loop</code></p>
+  <ol class="loop"><li><b>Design</b><span>a rig, from the library</span></li><li><b>Build</b><span>documents derived</span></li><li><b>Measure</b><span>runs tagged with the hash</span></li><li><b>Improve</b><span>the model, in the library</span></li></ol>
+
+  <p class="piece"><b>A card</b><code>.card</code> <code>.progress</code></p>
+  <figure class="fig"><div class="pad card"><p class="step-n">Wire 13 of 29</p><p class="big">W13</p><p class="spec"><span>WH</span><span>0.5 mm²</span><span>195.6 mm</span></p>
+    <dl><dt>From</dt><dd>K4:2 <small>ferrule 0.5 mm²</small></dd><dt>To</dt><dd>X1.5 <small>ferrule 0.5 mm²</small></dd></dl>
+    <p class="why">What is said under it, and why.</p></div><div class="progress"><i style="width:45%"></i></div></figure>
+
+  <p class="piece"><b>A ladder</b><code>.ladder</code> <code>.rung.on</code></p>
+  <figure class="fig"><div class="ladder">
+    <div class="rung"><p class="where">In words</p><h3>Skill</h3><p>The rule is read and followed, every time.</p><p class="writes"><b>1</b>line per end</p></div>
+    <div class="rung on"><p class="where">As a finding</p><h3>Check</h3><p>Forget it and the build says so.</p><p class="writes"><b>1</b>line, checked</p></div>
+    <div class="rung"><p class="where">As a default</p><h3>Crate</h3><p>Nobody writes it at all.</p><p class="writes"><b>0</b>lines</p></div>
+  </div></figure>
+</section>
+
+<!-- ───────────────────────────── 05 ───────────────────────────── -->
+<section class="step wrap" id="s5" data-name="Drawings">
+  <header class="step-head">
+    <p class="kicker"><span class="num">05</span>Drawings</p>
+    <h2>Ink lines, and two colours with a job.</h2>
+    <p>A drawing is inline SVG. <code>.s</code> is an ink line and <code>.sf</code> a filled shape. <code>.or</code> and <code>.bl</code> are lines of the two domains, <code>.trace</code> is what is followed, <code>.box</code> and <code>.hair</code> step back. <code>Look.bowtie</code>, <code>Look.coil</code> and <code>Look.ticks</code> draw a valve, its coil and the corner marks of a box. On an <code>svg.draw</code>, <code>.d</code> strokes in and <code>.f</code> fades in.</p>
+  </header>
+  <figure class="fig">
+    <div class="fig-bar"><span>A valve, its coil and what follows it</span></div>
+    <div class="fig-body grid scroll-x"><div id="demo-draw"></div></div>
+  </figure>
+</section>
+
+<section class="end wrap">
+  <h2>One look.<br>Every page.</h2>
+  <p>The look comes from the Pathfinder page and its viewer. A page that uses it adds a stylesheet of its own for what only it has, and says what orange and blue mean on it.</p>
+  <p class="ways"><a class="go" href="../index.html">Writing</a> <a class="go ghost up" href="#top">Back to the top</a></p>
+</section>
+
+</main>
+
+<footer class="status">
+  <span class="followed"><i></i>FV-201</span>
+  <span class="cell" id="st-section">The look</span>
+  <span class="grow"></span>
+  <span class="cell" id="st-count">00 / 05</span>
+</footer>
+
+<script src="look.js"></script>
+<script>
+  /* The examples above, wired the way a page wires its own figures. */
+  (() => {
+    const { $, code, group, chat, onSeen, bowtie, coil, ticks } = window.Look;
+    group($("#demo-seg"), d => { $("#demo-seg-out").textContent = d.v; });
+    group($("#demo-tabs"), () => {});
+    const counts = () => {
+      const n = +$("#demo-k").value;
+      $("#demo-o").value = n;
+      $("#demo-counts").innerHTML = `<div><dt>Probes</dt><dd>${n}</dd></div><div><dt>Terminals</dt><dd>${8 + 2 * n}<small>+${2 * n}</small></dd></div><div><dt>Cards</dt><dd>${Math.ceil(n / 4)}</dd></div>`;
+    };
+    $("#demo-k").addEventListener("input", counts);
+    counts();
+    code($("#demo-code"), [
+      'load("@hardware/process.star", "NormallyClosedSolenoid")',
+      ["", { cls: "gap" }],
+      'fv = NormallyClosedSolenoid("FV-201",',
+      "    [[o:a = l003]], [[o:b = l004]],",
+      ["    [[b:A1 = fill.out]],", { cls: "add" }],
+      ["    [[b:A2 = fill.ret]],", { cls: "add" }],
+      ["    kv = 0.45,", { cls: "chg" }],
+      ["    seat = \"PTFE\",", { cls: "del" }],
+      ["    [[h:purpose = \"fills the tank\"]])", { cls: "hot" }],
+      ["k4 = EL2008(\"K4\", [[x:out9]] = fill)", { diag: ["err", 'no port "out9" on K4: it has out1 to out8'] }],
+      "# A comment steps back.",
+    ], 37);
+    code($("#demo-plain"), ["W13,K4:2,X1.5,WH,0.5,195.6", "W14,K4:3,X1.6,WH,0.5,203.0", ["W15,K4:4,X1.7,WH,0.5,210.4", { cls: "fade" }]]);
+    const play = chat($("#demo-chat"), [
+      ["you", "PT-101 reads 2 bar high since last week. Find out why."],
+      ["tool", "git log --oneline -1 -- cabinet.star", "<mark>c41e2aa</mark>  K3: EL3054 swapped for EL3024"],
+      ["agent", "K3 was swapped last week. The new card reads 0 to 20 mA. That is your offset."],
+      ["made", "Pull request opened", "1 cabinet · checks pass"],
+    ]);
+    onSeen($("#demo-chat"), play, 0.5);
+    $("#demo-replay").addEventListener("click", play);
+    $("#demo-draw").innerHTML = `<svg class="draw" viewBox="0 0 1000 220" role="img" aria-label="A line through a valve, a coil under it, and a box that drives the coil.">
+      <path class="or d" pathLength="1" d="M60 70H386"/><path class="or d" pathLength="1" d="M414 70H760" style="--d:.3s"/>
+      <g class="f" style="--d:.5s">${bowtie(400, 70)}${coil(400, 70)}<text class="t-b" x="400" y="46" text-anchor="middle">FV-201</text>
+        <text class="t-s t-or" x="220" y="60" text-anchor="middle">.or</text><text class="t-s" x="840" y="74">.sf · Look.bowtie, Look.coil</text></g>
+      <g class="f" style="--d:.8s"><rect class="box" x="60" y="140" width="200" height="60"/>${ticks(60, 140, 200, 60)}<text class="t-b" x="72" y="164">CAB-1</text><text class="t-s" x="72" y="180">.box · Look.ticks</text></g>
+      <path class="bl d" pathLength="1" d="M260 170H400V104" style="--d:1s"/><text class="t-s t-bl f" x="330" y="162" text-anchor="middle" style="--d:1s">.bl</text>
+      <path class="trace" d="M260 186H640V70"/><text class="t-s f" x="652" y="140" style="--d:1.2s">.trace</text>
+      <path class="hair" d="M700 140H940V200H700Z"/><text class="t-s" x="712" y="174">.hair</text>
+    </svg>`;
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+/* What only this page has. The look is ../../look/look.css. Here orange is
+   control and blue is data, and lime is the run we follow, FILL-0412. */
+:root { --control:var(--orange); --data:var(--blue); }
+
+/* The headline is a sentence, not two words: it is set smaller than the look's. */
+h1 { font-size:clamp(44px,8.4vw,118px); }
+.fig h3 { margin:0 0 16px; font:650 22px var(--sans); letter-spacing:-.015em; color:var(--ink-strong); }
+.label .sw { margin-right:8px; }
+
+/* ── Hero: the bench ─────────────────────────────────────────────── */
+#hero-draw .cmd { stroke-dasharray:5 4; }
+#hero-steps li.on span { animation:flash .7s; }
+
+/* ── 01: what each tool has, and what it is missing ──────────────── */
+#fig-today .checks { flex:none; font-size:13px; gap:10px; }
+#fig-today .checks li { color:var(--ink); }
+#fig-today .checks li.open { color:var(--warn); }
+.wish { margin:26px 0 12px; padding-top:16px; border-top:1px solid var(--line); font-size:15px; color:var(--muted); }
+#line-draw .span { fill:none; stroke:var(--run-fill); stroke-width:2.6; }
+:root[data-theme=light] #line-draw .span { stroke:#7c9a00; }
+#line-draw .who { font-weight:700; fill:var(--ink-strong); font-size:13px; }
+
+/* ── 02: two sources, two screens ────────────────────────────────── */
+#view-flow .src { fill:var(--paper); stroke:var(--line); stroke-width:1; }
+#view-flow .src-t { fill:var(--dim); }
+#view-flow .pipe { fill:none; stroke:var(--line); stroke-width:1; }
+#view-flow .head { fill:var(--line); }
+#view-flow .rec { fill:none; stroke:var(--line); stroke-width:1; stroke-dasharray:3 4; }
+#fig-view[data-mode=live] .from-live .pipe,#fig-view[data-mode=hist] .from-hist .pipe { stroke:var(--run-fill); stroke-width:2.6; stroke-dasharray:9 7; animation:march 1.1s linear infinite; }
+:root[data-theme=light] #fig-view[data-mode=live] .from-live .pipe,:root[data-theme=light] #fig-view[data-mode=hist] .from-hist .pipe { stroke:#7c9a00; }
+#fig-view[data-mode=live] .from-live .head,#fig-view[data-mode=hist] .from-hist .head { fill:var(--run); }
+#fig-view[data-mode=live] .from-live .src,#fig-view[data-mode=hist] .from-hist .src { stroke:var(--ink-strong); stroke-width:1.4; }
+#fig-view[data-mode=live] .from-live .src-t,#fig-view[data-mode=hist] .from-hist .src-t { fill:var(--ink-strong); }
+#fig-view[data-mode=live] .rec { stroke:var(--blue); animation:march 1.4s linear infinite; }
+#view-screens { border-top:1px solid var(--line); }
+.screen { padding:18px 20px 20px; display:flex; flex-direction:column; gap:14px; }
+.screen .label { margin:0; display:flex; align-items:center; color:var(--muted); }
+.screen .label span { margin-left:auto; color:var(--ink); text-transform:none; letter-spacing:0; font-size:12px; }
+#fig-view[data-mode=hist] #view-hint::before { content:"↔"; margin-right:8px; color:var(--run); }
+
+.seq { list-style:none; margin:0; padding:0; border-top:1px solid var(--line); font:500 12.5px var(--mono); }
+.seq li { position:relative; display:grid; grid-template-columns:26px minmax(84px,auto) 1fr 18px; gap:10px; align-items:baseline; padding:11px 0 12px; border-bottom:1px solid var(--line); color:var(--dim); }
+#fig-view[data-mode=hist] .seq li { cursor:pointer; }
+#fig-view[data-mode=hist] .seq li:hover { background:var(--hover); }
+.seq li b { font-weight:500; color:var(--dim); }
+.seq li .nm { font-weight:700; }
+.seq li .does { font-size:11.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.seq li::after { content:""; text-align:right; }
+.seq li.done { color:var(--muted); }
+.seq li.done::after { content:"✓"; color:var(--ok); font-weight:700; }
+.seq li.now { color:var(--ink-strong); }
+.seq li.now .nm { color:var(--on-fill); background:var(--run-fill); padding:1px 6px; justify-self:start; }
+.seq li.now::after { content:"▸"; color:var(--run); }
+.seq li i { position:absolute; left:0; bottom:-1px; height:2px; width:0; background:var(--run-fill); }
+.outs { margin:auto 0 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); }
+.outs div { background:var(--paper); padding:10px 12px; display:grid; gap:8px; }
+.outs dt { font:500 10.5px var(--mono); letter-spacing:.07em; color:var(--muted); }
+.outs dd { margin:0; font:700 12.5px var(--mono); color:var(--dim); }
+.outs dd.on { color:var(--ok); }
+.outs dd::before { content:""; display:inline-block; width:9px; height:9px; margin-right:8px; border:1px solid var(--dim); }
+.outs dd.on::before { background:var(--ok-fill); border-color:var(--ok-fill); }
+
+/* On a narrow screen the plot keeps a readable width and scrolls. */
+#view-plot { overflow-x:auto; }
+#view-plot svg { touch-action:pan-y; outline-offset:4px; min-width:440px; }
+#fig-view[data-mode=hist] #view-plot svg { cursor:ew-resize; }
+#view-plot .curve { fill:none; stroke:var(--blue); stroke-width:1.8; stroke-linejoin:round; }
+#view-plot .band { fill:var(--surface); stroke:var(--line); stroke-width:1; }
+#view-plot .band.now { fill:var(--run-bg); }
+#view-plot .band-t { fill:var(--orange); font-size:9.5px; }
+#view-plot .st-open { fill:var(--ok-fill); }
+#view-plot .st-closed { fill:var(--fault-fill); opacity:.82; }
+#view-plot .st-t { fill:#000; font-size:9.5px; font-weight:600; }
+#view-plot .cursor { stroke:var(--run-fill); stroke-width:1.6; }
+:root[data-theme=light] #view-plot .cursor { stroke:#7c9a00; }
+#view-plot .flag { fill:var(--run-fill); }
+#view-plot .flag-t { fill:#000; font-weight:700; font-size:10px; }
+#view-plot .stat { fill:var(--paper); stroke:var(--line); stroke-width:1; }
+#view-plot .stat-v { font:600 26px var(--sans); fill:var(--ink-strong); letter-spacing:-.02em; }
+#view-plot .wall { fill:var(--paper); opacity:.86; }
+
+/* The read path: what comes next, in two columns and one row under them. */
+.route { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+.route > div { background:var(--paper); padding:20px; display:grid; gap:2px; align-content:start; }
+.route .both { grid-column:1 / -1; }
+.route .label { margin:0 0 12px; color:var(--muted); display:flex; align-items:center; }
+.route a { display:grid; grid-template-columns:28px minmax(0,auto) 1fr; gap:4px 12px; align-items:baseline; padding:10px 0; border-top:1px solid var(--line); text-decoration:none; }
+.route a b { font:500 11px var(--mono); color:var(--dim); }
+.route a span { font:650 20px var(--sans); letter-spacing:-.015em; color:var(--ink-strong); }
+.route a small { font-size:14px; color:var(--muted); text-align:right; }
+.route a:hover span { color:var(--run); }
+@media (max-width:860px) { .route { grid-template-columns:minmax(0,1fr); } .route a { grid-template-columns:28px 1fr; } .route a small { grid-column:2; text-align:left; } }
+
+/* ── 03: the run and its commit ──────────────────────────────────── */
+#trace-card .big { font-size:clamp(34px,4.4vw,56px); }
+#level-code { min-height:372px; }
+#fig-level .counts dd { font-size:22px; }
+
+/* ── 04: the stack ───────────────────────────────────────────────── */
+#drv-code { min-height:300px; }
+#stack-table td { white-space:normal; }
+#stack-table td:first-child { font-weight:700; color:var(--ink-strong); white-space:nowrap; }
+#stack-table .ver { font-weight:700; white-space:nowrap; }
+#stack-table .ver.known { color:var(--ok); }
+#stack-table .ver.unknown { color:var(--warn); }
+#stack-table .how { color:var(--muted); }
+
+/* ── 05: what a number knows ─────────────────────────────────────── */
+#meta-card .unit { font:600 .34em var(--mono); letter-spacing:0; color:var(--blue); margin-left:.3em; }
+#meta-card .say { margin:10px 0 0; font-size:clamp(18px,1.7vw,21px); line-height:1.4; color:var(--ink-strong); max-width:30ch; min-height:6.2em; }
+#meta-card .ask { margin:auto 0 0; padding-top:16px; border-top:1px solid var(--line); display:grid; gap:8px; }
+#meta-card .ask b { font:500 10.5px var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--muted); }
+#meta-card .ask span { font-size:17px; color:var(--run); }
+#meta-card .ask.none span { color:var(--dim); }
+#meta-code { min-height:330px; }
+
+/* ── 06: what has to grow ────────────────────────────────────────── */
+#scale-db,#scale-lake { min-height:214px; border:1px solid var(--line); padding:12px; display:flex; flex-wrap:wrap; align-content:flex-start; gap:6px; }
+.node { width:34px; height:34px; border:1px solid var(--control-line); background:var(--paper); display:grid; grid-template-rows:1fr 1fr; }
+.node i { display:block; } .node i:first-child { background:var(--blue); opacity:.85; } .node i:last-child { background:var(--surface); border-top:1px solid var(--control-line); }
+.node.cpu { height:17px; grid-template-rows:1fr; border-color:var(--run-fill); } .node.cpu i:first-child { background:var(--run-fill); opacity:1; }
+.store { flex:0 0 100%; height:34px; border:1px solid var(--control-line); background:var(--paper); margin-bottom:10px; }
+.store i { display:block; height:100%; background:var(--blue); opacity:.85; transition:width .2s; }
+.legend { flex:0 0 100%; margin:0; font:500 10.5px var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--muted); }
+.legend + .node { margin-top:0; }
+#fig-scale .count { text-transform:none; letter-spacing:0; font-size:12px; }
+#fig-scale .versus > div:first-child .count b { color:var(--warn); }
+
+/* ── 07: the query and what came back ────────────────────────────── */
+#query-side { display:grid; grid-template-columns:minmax(0,1fr); gap:18px; align-content:start; }
+#query-side h3 { margin:0; }
+#query-side .src { margin:-10px 0 0; font-size:13.5px; color:var(--muted); }
+.bars { display:grid; gap:10px; font:500 12px var(--mono); }
+.bars div { display:grid; grid-template-columns:86px 1fr 64px; gap:10px; align-items:center; }
+.bars i { display:block; height:14px; background:var(--blue); transition:width .4s; }
+.bars span:last-child { text-align:right; font-weight:700; color:var(--ink-strong); }
+.bars.two i { height:26px; }
+.verdict { margin:0; padding-top:14px; border-top:1px solid var(--line); font-size:17px; color:var(--ink-strong); }
+.verdict b { color:var(--ok); }
+#fig-lakes .code { padding:0; font-size:12px; flex:1; }

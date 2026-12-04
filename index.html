@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Viktor Lust · Writing</title>
+  <meta name="description" content="Notes on hardware, test benches and the software around them.">
+  <script>
+    /* The reader's theme, before first paint. */
+    try { var t = localStorage.getItem("pf-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="icon" type="image/svg+xml" href="look/icon.svg">
+  <link rel="stylesheet" href="look/look.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="mark" href="index.html">Viktor Lust</a>
+  <span class="grow"></span>
+  <a class="source" href="https://github.com/vlust">GitHub</a>
+  <button id="theme" type="button" aria-label="Switch to light theme" title="Switch to light theme"><svg class="theme-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1M8 14v1M1 8h1M14 8h1M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1"/></svg><svg class="theme-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7Z"/></svg></button>
+</header>
+
+<main class="wrap sub">
+  <p class="kicker">Writing</p>
+  <h1>Notes on hardware, and the software around it.</h1>
+
+  <ol class="posts">
+    <li><a href="blog/testing-infrastructure/index.html">
+      <time datetime="2026-12">Draft · December 2026</time>
+      <div><b>Control and data, as one system.</b>
+        <span>My thoughts on test software infrastructure. A test bench runs the test and records what happened, and the software for the two belongs together.</span></div>
+    </a></li>
+    <li><a href="https://vlust.github.io/pathfinder/">
+      <time>Project</time>
+      <div><b>Pathfinder: hardware, written as code.</b>
+        <span>One source for a whole system, electrical and fluidic. Everything a workshop needs is derived from it.</span></div>
+    </a></li>
+  </ol>
+</main>
+
+<script src="look/look.js"></script>
+</body>
+</html>

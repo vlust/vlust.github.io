@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Control and data, as one system · Viktor Lust</title>
+  <meta name="description" content="My thoughts on test software infrastructure. A test bench runs the test and records what happened. The software for the two belongs together: code first, the whole stack owned, metadata from the start, and a lake you can query minutes after the test.">
+  <script>
+    /* The reader's theme, before first paint. */
+    try { var t = localStorage.getItem("pf-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="icon" type="image/svg+xml" href="../../look/icon.svg">
+  <link rel="stylesheet" href="../../look/look.css">
+  <link rel="stylesheet" href="post.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="mark" href="../../index.html">Viktor Lust</a>
+  <nav class="top-nav" aria-label="Sections">
+    <a href="#s1">Two tools</a>
+    <a href="#s2">One view</a>
+    <a href="#s3">Code first</a>
+    <a href="#s4">Whole stack</a>
+    <a href="#s5">Metadata</a>
+    <a href="#s6">The lake</a>
+    <a href="#s7">Agents</a>
+  </nav>
+  <a class="source in" href="../../index.html">All writing</a>
+  <button id="theme" type="button" aria-label="Switch to light theme" title="Switch to light theme"><svg class="theme-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1M8 14v1M1 8h1M14 8h1M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1"/></svg><svg class="theme-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7Z"/></svg></button>
+</header>
+
+<!-- The thread: one node per section, filled as far as the reader has come. -->
+<nav class="thread" aria-hidden="true"><div class="thread-line"><i id="thread-fill"></i></div><ol id="thread-nodes"></ol></nav>
+
+<main id="top">
+
+<!-- ───────────────────────────── Hero ───────────────────────────── -->
+<section class="hero wrap">
+  <p class="kicker">My thoughts on test software infrastructure</p>
+  <h1>Control and data,<br>as one system.</h1>
+  <div class="hero-cols">
+    <p class="lede">A test bench does two jobs. It runs the test, and it records what happened. The software for the two is usually bought apart, built apart and looked at apart. I think it belongs together.</p>
+    <p class="lede dim">On this page we follow one test run. Its name is <b class="plate">FILL-0412</b> and it fills a tank.</p>
+  </div>
+  <figure class="fig" id="fig-hero">
+    <div class="fig-bar"><span>STAND-1 · run FILL-0412</span><span class="grow"></span>
+      <span class="key"><i class="sw or"></i>Control</span><span class="key"><i class="sw bl"></i>Data</span></div>
+    <div class="fig-body grid scroll-x"><div id="hero-draw"></div></div>
+    <ol class="chain" id="hero-steps" aria-label="The steps of the sequence"></ol>
+  </figure>
+  <p class="after">Orange is control: what the bench is told to do. Blue is data: what it measured. The colours mean that on the whole page.</p>
+</section>
+
+<!-- ───────────────────────────── 01 ───────────────────────────── -->
+<section class="step wrap" id="s1" data-name="Two tools">
+  <header class="step-head">
+    <p class="kicker"><span class="num">01</span>Two tools</p>
+    <h2>Live data in one tool. History in another.</h2>
+    <p>Today the tooling is split into a control domain and a data domain. I run a test on the bench with one interface. It is built to show me live data and the current state of the control system. Then I wait, minutes or hours, until the run reaches the data store. There I have completely different tooling to look at it.</p>
+    <p>And it is always the same two problems.</p>
+  </header>
+  <figure class="fig" id="fig-today">
+    <div class="versus">
+      <div>
+        <p class="label"><i class="sw or"></i>Live · during the test</p>
+        <h3>The operator screen</h3>
+        <ul class="checks">
+          <li>The sequence, step by step</li>
+          <li>Every valve and its state</li>
+          <li>Values as they arrive</li>
+        </ul>
+        <p class="wish">I look at it and wish I could</p>
+        <ul class="checks">
+          <li class="open">pause the stream and zoom in right away</li>
+          <li class="open">put in a cursor</li>
+          <li class="open">change the layout on the spot</li>
+          <li class="open">pick any visualization I need in that moment</li>
+        </ul>
+      </div>
+      <div>
+        <p class="label"><i class="sw bl"></i>Historical · minutes to hours later</p>
+        <h3>The analysis tool</h3>
+        <ul class="checks">
+          <li>Zoom, cursors, any plot</li>
+          <li>Layouts I can keep</li>
+          <li>Every run that was ever recorded</li>
+        </ul>
+        <p class="wish">I look at it and ask</p>
+        <ul class="checks">
+          <li class="open">what was happening right here?</li>
+          <li class="open">why was this valve actuated?</li>
+          <li class="open">what was the state of the control system at this point in time?</li>
+        </ul>
+      </div>
+    </div>
+  </figure>
+  <p class="after">Each tool has exactly what the other one is missing.</p>
+  <div class="step-head mid">
+    <p>It all points at one cause. The tooling for test bench control and automation was built by different people than the tooling for data storage and analysis.</p>
+    <p>The new generation is far better than what came before. <a href="https://nominal.io/">Nominal</a> and <a href="https://www.siftstack.com/">Sift</a> make test data fast to store, review and compare. <a href="https://www.synnaxlabs.com/">Synnax</a> gives the bench a modern control and telemetry layer. They implement a lot of what this page asks for, and they are really cool. But each of them started on one side of the line between control and data, and still has its weight there.</p>
+    <p>Nominal seems to be realising that the two are coupled, and is moving towards the bench. For me that only shows how much this is needed.</p>
+  </div>
+  <figure class="fig" id="fig-line">
+    <div class="fig-bar"><span>The line between control and data</span><span class="grow"></span><span class="key">Where I see them, from the outside</span></div>
+    <div class="fig-body grid scroll-x"><div id="line-draw"></div></div>
+  </figure>
+  <p class="after big">The test engineer doesn't care whether the data is live or historical.</p>
+</section>
+
+<!-- ───────────────────────────── 02 ───────────────────────────── -->
+<section class="step wrap" id="s2" data-name="One view">
+  <header class="step-head">
+    <p class="kicker"><span class="num">02</span>One view</p>
+    <h2>One layout. Two sources.</h2>
+    <p>I want one perfect panel for time series data. If I put in the effort to lay out the state of a system from its data, I want to use that layout for live and for historical data.</p>
+    <p>And the same goes the other way. The view that was made to show me the control system on the bench, in the moment, should be recreatable from historical data.</p>
+    <p>Here is FILL-0412 both ways. Two sources, two screens, and each source feeds both.</p>
+  </header>
+  <figure class="fig" id="fig-view" data-mode="live">
+    <div class="fig-bar"><span>FILL-0412 · the same two screens, fed from either source</span><span class="grow"></span>
+      <div class="seg" id="view-mode" role="group" aria-label="Source">
+        <button type="button" data-mode="live" aria-pressed="true">Live</button>
+        <button type="button" data-mode="hist">Historical</button>
+      </div></div>
+    <div class="fig-body grid scroll-x"><div id="view-flow"></div></div>
+    <div class="fig-body split" id="view-screens">
+      <div class="screen" id="view-seq">
+        <p class="label"><i class="sw or"></i>Sequence screen<span id="view-clock"></span></p>
+        <ol class="seq" id="seq-list"></ol>
+        <dl class="outs" id="seq-outs"></dl>
+      </div>
+      <div class="screen" id="view-data">
+        <p class="label"><i class="sw bl"></i>Data screen<span id="view-hint"></span></p>
+        <div id="view-plot"></div>
+      </div>
+    </div>
+  </figure>
+  <p class="after">Live, the cursor is now. In history the cursor is yours, and the sequence shows the step it sits in. Move it into the fill and you see why FV-201 is open. Click a step and the cursor goes there.</p>
+  <div class="step-head mid">
+    <p>The rest of this page has two parts. Control first, then data.</p>
+  </div>
+  <nav class="route" aria-label="The rest of the page">
+    <div>
+      <p class="label"><i class="sw or"></i>Part one · Control</p>
+      <a href="#s3"><b>03</b><span>Code first</span><small>The test is text, and so is the bench</small></a>
+      <a href="#s4"><b>04</b><span>The whole stack</span><small>Every layer yours, every layer versioned</small></a>
+    </div>
+    <div>
+      <p class="label"><i class="sw bl"></i>Part two · Data</p>
+      <a href="#s5"><b>05</b><span>Metadata</span><small>What turns a number into a measurement</small></a>
+      <a href="#s6"><b>06</b><span>The lake</span><small>Queryable minutes after the test, in one SQL</small></a>
+    </div>
+    <div class="both">
+      <p class="label"><i class="sw run"></i>Both</p>
+      <a href="#s7"><b>07</b><span>Agents</span><small>What all of it adds up to</small></a>
+    </div>
+  </nav>
+</section>
+
+<!-- ─────────────────────── Part one · Control ─────────────────────── -->
+<!-- ───────────────────────────── 03 ───────────────────────────── -->
+<section class="step wrap" id="s3" data-name="Code first">
+  <p class="part"><i class="sw or"></i><b>Part one · Control</b>How a test is written, run and traced.</p>
+  <header class="step-head">
+    <p class="kicker"><span class="num">03</span>Code first</p>
+    <h2>The test is code. So is the bench.</h2>
+    <p>Software teams have made this move before. They stopped clicking servers together in a console and described them in text that is reviewed, versioned and applied. They call it infrastructure as code. A test bench needs the same move: its channels and its limits are text in a repository, and so are its sequences. Here that is an analogy. In the next section it stops being one.</p>
+    <p>The first thing it gives you is traceability. The full configuration of the control system is version controlled, and its hash is in the metadata of the data. Being able to trace back the exact sequence you ran for a specific test is crucial for trusted test results.</p>
+  </header>
+  <figure class="fig" id="fig-trace">
+    <div class="tabs" id="trace-tabs" role="tablist">
+      <button type="button" role="tab" data-run="0"><b>FILL-0398</b><span>4 nov · 5d20b1c</span></button>
+      <button type="button" role="tab" data-run="1"><b>FILL-0404</b><span>20 nov · 9be02d7</span></button>
+      <button type="button" role="tab" data-run="2" aria-selected="true"><b>FILL-0412</b><span>29 nov · a41c9e2</span></button>
+    </div>
+    <div class="fig-body split">
+      <div class="file"><p class="file-name" id="trace-name"></p><pre class="code" id="trace-code"></pre></div>
+      <div class="pad card" id="trace-card"></div>
+    </div>
+    <div class="term" id="trace-cmd"></div>
+  </figure>
+  <p class="after">Pick a run. The run names a commit, and the commit is the sequence exactly as it ran. Marked lines are what changed since the run before. A working tree with uncommitted changes does not start a run.</p>
+  <div class="step-head mid">
+    <p>But the much bigger gain is that you choose the level of abstraction. A small, competent team that works on the automation system and on the test sequences is happy with two calls: <code>signal.write</code> and <code>signal.read</code>.</p>
+    <p>Then, with time, things repeat. Instead of hiring another engineer to operate the same GUI for editing test sequences, you write the abstraction. Modules are reused across tests. The core configuration options sit in one place. The same few people manage many more test beds.</p>
+  </div>
+  <figure class="fig" id="fig-level">
+    <div class="fig-bar"><span>The same fill test, at three levels</span><span class="grow"></span>
+      <div class="seg" id="level" role="group" aria-label="Level of abstraction">
+        <button type="button" data-level="0" aria-pressed="true">Signals</button>
+        <button type="button" data-level="1">Modules</button>
+        <button type="button" data-level="2">Benches</button>
+      </div></div>
+    <div class="file"><p class="file-name" id="level-name"></p><pre class="code" id="level-code"></pre></div>
+    <dl class="counts" id="level-counts"></dl>
+  </figure>
+  <p class="after">The point is flexibility. A rule like "never open the fill and the vent together" can be a linter, written on the day I need it. If I trust my engineers, I don't write it at all. A GUI has to be developed and maintained either way, however well my engineers program.</p>
+  <p class="after big">A GUI has one level of abstraction, the one its maker chose. With code you pick your own, and you move it when the team has learned something.</p>
+</section>
+
+<!-- ───────────────────────────── 04 ───────────────────────────── -->
+<section class="step wrap" id="s4" data-name="The whole stack">
+  <header class="step-head">
+    <p class="kicker"><span class="num">04</span>The whole stack</p>
+    <h2>Own the stack, down to the driver.</h2>
+    <p>Sequences, runtime, drivers, recorder, data platform. When all of it is yours, three things become possible.</p>
+    <p>The first is what this page is about. A control platform and a data platform can only be as closely related as section 02 needs them to be if one team shapes both.</p>
+    <p>The second is integration. A script that creates the driver configuration for my test bed from its hardware documentation is better than an application with a nice user interface and a driver for every device on earth, where each one has to be configured by hand.</p>
+  </header>
+  <figure class="fig stack" id="fig-drivers">
+    <div class="fig-bar"><span>STAND-1 · the drivers, written from the hardware list</span><span class="grow"></span>
+      <div class="seg" id="drv" role="group" aria-label="The hardware">
+        <button type="button" data-drv="0" aria-pressed="true">As built</button>
+        <button type="button" data-drv="1">Add a sensor</button>
+      </div></div>
+    <div class="fig-body split">
+      <div class="file"><p class="file-name">hardware/stand-1.csv<span>the documentation</span></p><div class="tbl-scroll pad"><table class="tbl" id="drv-doc"></table></div></div>
+      <div class="file"><p class="file-name">drivers/stand-1.toml<span>generated</span><b id="drv-note"></b></p><pre class="code" id="drv-code"></pre></div>
+    </div>
+    <div class="term" id="drv-cmd"></div>
+  </figure>
+  <p class="after">Nobody opened a driver dialog. On the <a href="https://vlust.github.io/pathfinder/#s8">Pathfinder page</a> the hardware itself is code, so there is not even a list to keep: the driver layer is derived from the design.</p>
+  <div class="step-head mid">
+    <p>The third is traceability again, and it goes deeper now. If the version and the configuration of everything are yours, not only of the automation system but of every hardware driver, the recorder and the computer they run on, then the understanding of a cause can go much deeper.</p>
+    <p>And here infrastructure as code is no longer an analogy. The bench computer, the recorder and the lake are infrastructure. They are deployed from the same repository as the sequences, by the same tools.</p>
+  </div>
+  <figure class="fig stack" id="fig-stack">
+    <div class="fig-bar"><span>What produced FILL-0412</span><span class="grow"></span>
+      <div class="seg" id="own" role="group" aria-label="Who owns the stack">
+        <button type="button" data-own="0">Bought apart</button>
+        <button type="button" data-own="1" aria-pressed="true">Owned</button>
+      </div></div>
+    <div class="tbl-scroll pad"><table class="tbl" id="stack-table"></table></div>
+    <dl class="counts" id="stack-counts"></dl>
+  </figure>
+  <p class="after">When a result changes, the cause is in one of these layers. You can only find it in the ones you can see.</p>
+  <div class="step-head mid">
+    <p>None of this has to happen in one go. A vendor driver is fine as long as I can read its configuration as text. The one I can't read is the first to be replaced.</p>
+    <p>And software is getting cheaper to write, quickly, with AI. The driver that was never worth an engineer's month is suddenly worth writing. Owning more of the stack every year is the natural progression.</p>
+  </div>
+</section>
+
+<!-- ──────────────────────── Part two · Data ──────────────────────── -->
+<!-- ───────────────────────────── 05 ───────────────────────────── -->
+<section class="step wrap" id="s5" data-name="Metadata">
+  <p class="part"><i class="sw bl"></i><b>Part two · Data</b>Where a run goes, and what you can ask of it.</p>
+  <header class="step-head">
+    <p class="kicker"><span class="num">05</span>Metadata</p>
+    <h2>Without metadata, a measurement is a number.</h2>
+    <p>Metadata is just as important as the measurements. Without it they are useless. And tracking it needs to start as early as possible, because nobody can add afterwards what was never written down.</p>
+    <p>We already covered the metadata of the automation system itself. The same goes for the device under test, its firmware and hardware version, the hardware of the test bench, and so on.</p>
+  </header>
+  <figure class="fig" id="fig-meta">
+    <div class="fig-bar"><span>One sample of FILL-0412</span><span class="grow"></span>
+      <div class="seg" id="meta" role="group" aria-label="How much is known">
+        <button type="button" data-meta="0" aria-pressed="true">A number</button>
+        <button type="button" data-meta="1">The channel</button>
+        <button type="button" data-meta="2">The run</button>
+        <button type="button" data-meta="3">What was built</button>
+      </div></div>
+    <div class="fig-body split">
+      <div class="pad card" id="meta-card"></div>
+      <div class="file"><p class="file-name">what is stored with it</p><pre class="code plain" id="meta-code"></pre></div>
+    </div>
+  </figure>
+  <p class="after">The last question is the one you actually have. It needs every layer.</p>
+</section>
+
+<!-- ───────────────────────────── 06 ───────────────────────────── -->
+<section class="step wrap" id="s6" data-name="The lake">
+  <header class="step-head">
+    <p class="kicker"><span class="num">06</span>The lake</p>
+    <h2>The lake (and why I love DuckLake).</h2>
+    <p>Data should arrive in the data lake basically immediately. I want to wait a couple of minutes at most after a test before I can start my analysis. So the recorder writes a file every few seconds while the test runs, and when the last step ends most of the run is already there.</p>
+    <p>Why a lake and not a time series database? A classic time series database keeps its data on the disks of the machines that compute. There is only so much storage I can have on one machine, so with enough data I need a cluster of many machines, for ClickHouse and the like. Compute grows with the size of the data. Not as fast as storage, but it grows.</p>
+    <p>In a lake the two are apart. Storage grows with the data. Compute grows with the people who ask.</p>
+  </header>
+  <figure class="fig" id="fig-scale">
+    <div class="fig-bar"><span>What has to grow</span><span class="grow"></span><span class="key">Illustrative model</span></div>
+    <div class="knobs">
+      <label><span>data</span><input type="range" id="k-data" min="1" max="200" value="24"><output id="o-data"></output></label>
+      <label><span>engineers asking</span><input type="range" id="k-users" min="1" max="24" value="4"><output id="o-users"></output></label>
+    </div>
+    <div class="versus">
+      <div><p class="label">Time series database, storage on its nodes</p><div class="grid" id="scale-db"></div><p class="count" id="scale-db-count"></p></div>
+      <div class="now"><p class="label">Data lake</p><div class="grid" id="scale-lake"></div><p class="count" id="scale-lake-count"></p></div>
+    </div>
+  </figure>
+  <p class="after">This is why data lakes are the industry standard for large data.</p>
+  <div class="step-head mid">
+    <p>My current favourite is <a href="https://ducklake.select/">DuckLake</a>. The catalog is a plain SQL database, the data is Parquet files, and the engine is DuckDB. DuckDB has been working for years on making SQL good for time series, so the two fit perfectly. I have also not found another system that is this easy to set up. I have not tried everything, so I could be wrong.</p>
+    <p>And this is where the metadata pays off. Measurements and metadata sit in the same lake, behind the same SQL. Take a real question. How many watt-hours does the supply PS-1 deliver during the fill step, counting only the time it draws more than 0.1 A, across all runs where the test article had a certain firmware version?</p>
+  </div>
+  <figure class="fig" id="fig-query">
+    <div class="fig-bar"><span>duckdb · the lake</span><span class="grow"></span>
+      <div class="seg" id="fw" role="group" aria-label="Firmware">
+        <button type="button" data-fw="1.3.2">Firmware 1.3.2</button>
+        <button type="button" data-fw="1.4.0" aria-pressed="true">Firmware 1.4.0</button>
+        <button type="button" data-fw="both">Compare</button>
+      </div></div>
+    <div class="fig-body split">
+      <pre class="code" id="query-code"></pre>
+      <div class="pad" id="query-side"></div>
+    </div>
+  </figure>
+  <p class="after">Being able to answer that with a single SQL query is just incredible. Orange comes from the control side: the step and the firmware. Blue comes from the recorder.</p>
+  <p class="after">This is not a mock-up. <a href="lake.py"><code>lake.py</code></a>, beside this page, builds a DuckLake of 12 runs and 72,692 samples and runs these queries. The numbers are what came back.</p>
+  <div class="step-head mid">
+    <p>Compare that with a traditional data lake. The metadata is in a database and the measurements are in files. I query the metadata for file paths, then open the files with another library and do the analysis there.</p>
+    <p>Either the two stay fully separate, or someone writes a library that does both. That library is always limited in its features and always depends on its documentation.</p>
+  </div>
+  <figure class="fig" id="fig-lakes">
+    <div class="versus">
+      <div class="before">
+        <p class="label">A traditional lake · a metadata database, and files</p>
+        <pre class="code plain" id="lakes-old"></pre>
+        <p class="count"><b>2</b> interfaces <b>1</b> library of your own</p>
+      </div>
+      <div class="now">
+        <p class="label">DuckLake</p>
+        <pre class="code plain" id="lakes-new"></pre>
+        <p class="count"><b>1</b> interface. The engine reads the catalog and the files.</p>
+      </div>
+    </div>
+  </figure>
+  <p class="after big">With DuckLake, SQL is the one interface, and it sits directly on top of the stored files. I need almost no tooling of my own in between.</p>
+</section>
+
+<!-- ───────────────────────────── 07 ───────────────────────────── -->
+<section class="step wrap" id="s7" data-name="Agents">
+  <header class="step-head">
+    <p class="kicker"><span class="num">07</span>Agents</p>
+    <blockquote>None of this was made for agents.<br><em>All of it is what an agent needs.</em></blockquote>
+    <p>Everything above was for a small team that wants to trust its results. But look at what an agent gets. The sequences are text it can read and change. Every run names the commit of everything that produced it. And the interface is lean: DuckDB, just SQL. The whole schema, time series and metadata, can be explored freely through that one interface.</p>
+    <p>It is the same as on the <a href="https://vlust.github.io/pathfinder/#s10">Pathfinder page</a>. It is agent-native because it is good.</p>
+  </header>
+  <figure class="fig" id="fig-agent">
+    <div class="fig-bar"><span>A data anomaly, start to pull request</span><span class="grow"></span><div class="seg"><button type="button" id="agent-replay">Replay</button></div></div>
+    <div class="chat" id="agent-term"></div>
+  </figure>
+  <p class="after">SQL, git and a text file. No export, no vendor API, no screenshot of a dashboard. The agent walked from a number in the lake to a line in the hardware list, because every layer on the way was written down.</p>
+</section>
+
+<!-- ───────────────────────────── End ───────────────────────────── -->
+<section class="end wrap">
+  <h2>Control and data.<br>One system.</h2>
+  <p>These are thoughts, not a product. Pathfinder is where I work out the hardware side of the same idea: one source, and everything else derived from it.</p>
+  <p class="ways"><a class="go" href="https://vlust.github.io/pathfinder/">Pathfinder</a> <a class="go ghost" href="../../index.html">All writing</a> <a class="go ghost up" href="#top">Back to the top</a></p>
+</section>
+
+</main>
+
+<!-- The status line: what is being followed, and where. -->
+<footer class="status">
+  <span class="followed"><i></i>FILL-0412</span>
+  <span class="cell" id="st-section">Following</span>
+  <span class="grow"></span>
+  <span class="cell" id="st-count">00 / 07</span>
+</footer>
+
+<script src="../../look/look.js"></script>
+<script src="post.js"></script>
+</body>
+</html>

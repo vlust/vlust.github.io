@@ -1,0 +1,8 @@
+<!-- The mark of the look: a square of ink on the ground, with the registration
+     marks a figure has. The tile's corners are round so it sits well in a tab
+     bar of either theme. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0a0a0b"/>
+  <path d="M14 24V14H24M40 14H50V24M50 40V50H40M24 50H14V40" fill="none" stroke="#f1f1ef" stroke-width="4"/>
+  <rect x="25" y="25" width="14" height="14" fill="#d8f24a"/>
+</svg>
