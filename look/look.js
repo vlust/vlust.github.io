@@ -70,6 +70,7 @@
      A script is a list of rows:
        ["you" | "agent", text]      said, typed out
        ["tool", command, output]    run; the output is HTML, <mark> plates
+       ["shown", name, html]        shown; the HTML is a drawing or a picture
        ["made", text, detail]       what came out of it
      Returns the function that plays it from the start. */
   function chat(el, script) {
@@ -85,6 +86,10 @@
           row.className = "tool";
           row.innerHTML = `<div class="cmd">${esc(text)}</div><div>${more}</div>`;
           await wait(calm ? 0 : 650);
+        } else if (kind === "shown") {
+          row.className = "shown";
+          row.innerHTML = `<div class="cap">${esc(text)}</div>${more}`;
+          await wait(calm ? 0 : 900);
         } else if (kind === "made") {
           row.className = "made";
           row.innerHTML = `${esc(text)}<small>${esc(more)}</small>`;

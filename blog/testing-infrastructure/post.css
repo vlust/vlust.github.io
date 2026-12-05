@@ -138,3 +138,10 @@ h1 { font-size:clamp(44px,8.4vw,118px); }
 .verdict { margin:0; padding-top:14px; border-top:1px solid var(--line); font-size:17px; color:var(--ink-strong); }
 .verdict b { color:var(--ok); }
 #fig-lakes .code { padding:0; font-size:12px; flex:1; }
+
+/* The plot in the conversation. Lime is the run this page follows, red the
+   run with the fault. */
+#fig-agent .ln { fill:none; stroke-width:2; stroke-linejoin:round; }
+#fig-agent .ln.good { stroke:var(--run-fill); } #fig-agent .key.good { fill:var(--run-fill); }
+#fig-agent .ln.bad { stroke:var(--fault); } #fig-agent .key.bad { fill:var(--fault); }
+:root[data-theme=light] #fig-agent .ln.good { stroke:#7c9a00; } :root[data-theme=light] #fig-agent .key.good { fill:#7c9a00; }

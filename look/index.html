@@ -160,7 +160,7 @@
 
   <p class="piece"><b>A conversation</b><code>.chat</code> <code>Look.chat(el, script)</code></p>
   <figure class="fig">
-    <div class="fig-bar"><span>Said, run, made</span><span class="grow"></span><div class="seg"><button type="button" id="demo-replay">Replay</button></div></div>
+    <div class="fig-bar"><span>Said, run, shown, made</span><span class="grow"></span><div class="seg"><button type="button" id="demo-replay">Replay</button></div></div>
     <div class="chat" id="demo-chat" style="min-height:330px"></div>
   </figure>
 </section>
@@ -254,6 +254,7 @@
     const play = chat($("#demo-chat"), [
       ["you", "PT-101 reads 2 bar high since last week. Find out why."],
       ["tool", "git log --oneline -1 -- cabinet.star", "<mark>c41e2aa</mark>  K3: EL3054 swapped for EL3024"],
+      ["shown", "pt-101.svg", `<svg viewBox="0 0 600 84" role="img" aria-label="PT-101 steps up by 2 bar at the swap."><path class="axis" d="M20 66H580"/><path class="or" d="M20 52H300V26H580"/><text class="t-s" x="308" y="18">+2 bar since the swap</text></svg>`],
       ["agent", "K3 was swapped last week. The new card reads 0 to 20 mA. That is your offset."],
       ["made", "Pull request opened", "1 cabinet · checks pass"],
     ]);

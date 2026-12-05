@@ -532,18 +532,39 @@ ${gridl(Y1(0), 0)}${gridl(Y1(5), 5)}${gridl(Y1(10), 10)}${gridl(Y2(0), 0)}${grid
   /* ── 07 Agents ──────────────────────────────────────────────────── */
   {
     const run = (id, wh, hw, hot) => `${id}  ${wh}  1.4.0  a41c9e2  ${hot ? `<mark>${hw}</mark>` : hw}`;
+    /* The plot the agent makes: the supply current over the fill step, for
+       the last good run and the first bad one. Time counts from the start
+       of the step; the valve is open for the first 18 s. */
+    const X = t => 46 + 538 * t / 20, Y = a => 190 - 162 * a / 0.8;
+    const open = RUN.fv[1] - RUN.fv[0];
+    const label = (cls, a, id, says) =>
+      `<rect class="key ${cls}" x="${X(3)}" y="${Y(a) - 17}" width="8" height="8"/><text x="${X(3) + 14}" y="${Y(a) - 9}"><tspan class="t-b">${id}</tspan> · ${says}</text>`;
+    const plot = `<svg viewBox="0 0 600 216" role="img" aria-label="PS-1 current over the fill step. In FILL-0412 it pulls in at 0.62 A and drops to 0.22 A while the valve is open. In FILL-0413 it stays at 0.62 A until the valve closes.">
+<text class="t-s" x="46" y="14">PS-1 current · A</text>
+${[0.2, 0.4, 0.6, 0.8].map(a => `<path class="gridl" d="M${X(0)} ${Y(a)}H${X(20)}"/>`).join("")}
+${[0, 0.2, 0.4, 0.6, 0.8].map(a => `<text class="t-s" x="${X(0) - 8}" y="${Y(a) + 3}" text-anchor="end">${a.toFixed(1)}</text>`).join("")}
+<path class="gridl" d="M${X(open)} ${Y(0.8)}V${Y(0)}"/><text class="t-s" x="${X(open) - 6}" y="${Y(0.8) + 10}" text-anchor="end">FV-201 closes</text>
+<path class="axis" d="M${X(0)} ${Y(0)}H${X(20)}"/>
+${[0, 5, 10, 15, 20].map(t => `<text class="t-s" x="${X(t)}" y="${Y(0) + 15}" text-anchor="middle">${t}${t === 20 ? " s" : ""}</text>`).join("")}
+<path class="ln bad" d="M${X(0)} ${Y(0.03)}V${Y(0.62)}H${X(open)}V${Y(0.03)}H${X(20)}"/>
+<path class="ln good" d="M${X(0)} ${Y(0.03)}V${Y(0.62)}H${X(0.2)}V${Y(0.22)}H${X(open)}V${Y(0.03)}H${X(20)}"/>
+${label("bad", 0.62, "FILL-0413", "0.62 A until the valve closes")}${label("good", 0.22, "FILL-0412", "0.62 A to pull in, then 0.22 A to hold")}
+</svg>`;
     const play = chat($("#agent-term"), [
       ["you", "The fill step took almost three times the energy in the last three runs. Why?"],
       ["agent", "I'll look at what the lake knows about those runs."],
       ["tool", "duckdb lake -c \"DESCRIBE runs\"", "run_id · started · bench · <mark>bench_hardware</mark> · sequence_commit · dut_serial · dut_hardware · dut_firmware"],
       ["tool", "duckdb lake -c \"SELECT run_id, wh, dut_firmware, sequence_commit, bench_hardware FROM fill_energy ORDER BY run_id DESC LIMIT 5\"",
         [run("FILL-0415", "0.079", "e7f3a90", 1), run("FILL-0414", "0.081", "e7f3a90", 1), run("FILL-0413", "0.080", "e7f3a90", 1), run("FILL-0412", "0.028", "7c1d0f3"), run("FILL-0411", "0.028", "7c1d0f3")].join("\n")],
-      ["agent", "Same firmware, same sequence. What changed is the bench hardware, between FILL-0412 and FILL-0413."],
+      ["agent", "Same firmware, same sequence. What changed is the bench hardware, between FILL-0412 and FILL-0413. I'll plot the supply current of both runs during the fill."],
+      ["tool", "python plot.py \"SELECT run_id, t, current_a FROM fill_current WHERE run_id IN ('FILL-0412', 'FILL-0413')\"", "wrote <mark>fill-current.svg</mark>"],
+      ["shown", "fill-current.svg", plot],
+      ["agent", "In FILL-0413 the coil never drops to its hold current. It stays at 0.62 A for the 18 s the valve is open."],
       ["tool", "git log --oneline 7c1d0f3..e7f3a90 -- hardware/", "<mark>e7f3a90</mark>  FV-201: coil replaced with the one we had in stock"],
       ["tool", "git diff 7c1d0f3 e7f3a90 -- hardware/stand-1.csv", "-FV-201,FC-1 out 1,24 V coil,<mark>hold 0.22 A</mark>\n+FV-201,FC-1 out 1,24 V coil,"],
       ["agent", "Found it. FV-201 got a new coil, and its row lost the hold current. Without one, the firmware drives the coil at full current for as long as it is open."],
       ["agent", "The datasheet of the new coil gives 0.25 A. I put that in the hardware list and regenerated the drivers."],
-      ["made", "Pull request opened", "1 line in hardware/stand-1.csv · drivers regenerated · checks pass"],
+      ["made", "Pull request opened", "1 line in hardware/stand-1.csv · drivers regenerated · plot attached · checks pass"],
     ]);
     onSeen($("#agent-term"), play, 0.5);
     $("#agent-replay").addEventListener("click", play);

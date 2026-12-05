@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Control and data, as one system · Viktor Lust</title>
   <meta name="description" content="My thoughts on test software infrastructure. A test bench runs the test and records what happened. The software for the two belongs together: code first, the whole stack owned, metadata from the start, and a lake you can query minutes after the test.">
+  <meta name="author" content="Viktor Lust">
+  <link rel="canonical" href="https://vlust.github.io/blog/testing-infrastructure/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Control and data, as one system">
+  <meta property="og:description" content="A test bench runs the test and records what happened. The software for the two belongs together. My thoughts on test software infrastructure.">
+  <meta property="og:url" content="https://vlust.github.io/blog/testing-infrastructure/">
+  <meta property="og:image" content="https://vlust.github.io/blog/testing-infrastructure/card.png">
+  <meta name="twitter:card" content="summary_large_image">
   <script>
     /* The reader's theme, before first paint. */
     try { var t = localStorage.getItem("pf-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -224,6 +232,7 @@
   <div class="step-head mid">
     <p>The third is traceability again, and it goes deeper now. If the version and the configuration of everything are yours, not only of the automation system but of every hardware driver, the recorder and the computer they run on, then the understanding of a cause can go much deeper.</p>
     <p>And here infrastructure as code is no longer an analogy. The bench computer, the recorder and the lake are infrastructure. They are deployed from the same repository as the sequences, by the same tools.</p>
+    <p>For the bench computer, <a href="https://nixos.org/">NixOS</a> is a good base. The whole operating system is declared in text: the kernel, the EtherCAT master, the clock, every service. The computer is built from that text, so a commit describes exactly what ran on the bench.</p>
   </div>
   <figure class="fig stack" id="fig-stack">
     <div class="fig-bar"><span>What produced FILL-0412</span><span class="grow"></span>
@@ -237,6 +246,7 @@
   <p class="after">When a result changes, the cause is in one of these layers. You can only find it in the ones you can see.</p>
   <div class="step-head mid">
     <p>None of this has to happen in one go. A vendor driver is fine as long as I can read its configuration as text. The one I can't read is the first to be replaced.</p>
+    <p><a href="https://github.com/qitechgmbh/control">QiTech</a> from Germany is showing that it is possible to write modern software for industrial automation hardware. Their machines use standard EtherCAT terminals from Beckhoff and WAGO. The drivers for those terminals, the runtime and the interface are their own, written in Rust and open source. The operating system underneath is NixOS.</p>
     <p>And software is getting cheaper to write, quickly, with AI. The driver that was never worth an engineer's month is suddenly worth writing. Owning more of the stack every year is the natural progression.</p>
   </div>
 </section>
@@ -339,7 +349,7 @@
     <div class="fig-bar"><span>A data anomaly, start to pull request</span><span class="grow"></span><div class="seg"><button type="button" id="agent-replay">Replay</button></div></div>
     <div class="chat" id="agent-term"></div>
   </figure>
-  <p class="after">SQL, git and a text file. No export, no vendor API, no screenshot of a dashboard. The agent walked from a number in the lake to a line in the hardware list, because every layer on the way was written down.</p>
+  <p class="after">SQL, git and a text file. No export, no vendor API, no screenshot of a dashboard. When the agent needed a picture, it made one from a query. It walked from a number in the lake to a line in the hardware list, because every layer on the way was written down.</p>
 </section>
 
 <!-- ───────────────────────────── End ───────────────────────────── -->
@@ -347,6 +357,7 @@
   <h2>Control and data.<br>One system.</h2>
   <p>These are thoughts, not a product. Pathfinder is where I work out the hardware side of the same idea: one source, and everything else derived from it.</p>
   <p class="ways"><a class="go" href="https://vlust.github.io/pathfinder/">Pathfinder</a> <a class="go ghost" href="../../index.html">All writing</a> <a class="go ghost up" href="#top">Back to the top</a></p>
+  <p class="fine">Viktor Lust · December 2026 · Text and figures under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Code under <a href="https://github.com/vlust/vlust.github.io/blob/main/LICENSE">MIT</a></p>
 </section>
 
 </main>

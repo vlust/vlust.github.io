@@ -1,0 +1,85 @@
+<!doctype html>
+<!-- A page in the look, to start another project from. Copy this file, then
+     replace what is written in capitals. It loads the look from https://vlust.github.io/look/,
+     so the project keeps no copy of it. https://vlust.github.io/look/ shows every piece. -->
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TITLE</title>
+  <meta name="description" content="ONE SENTENCE ABOUT THE PAGE">
+  <script>
+    /* The reader's theme, before first paint. */
+    try { var t = localStorage.getItem("pf-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="icon" type="image/svg+xml" href="https://vlust.github.io/look/icon.svg">
+  <link rel="stylesheet" href="https://vlust.github.io/look/look.css">
+  <!-- <link rel="stylesheet" href="page.css">   what only this page has -->
+</head>
+<body>
+
+<header class="top">
+  <a class="mark" href="#top">NAME</a>
+  <nav class="top-nav" aria-label="Sections">
+    <a href="#s1">First</a>
+    <a href="#s2">Second</a>
+  </nav>
+  <a class="source" href="https://github.com/vlust">GitHub</a>
+  <button id="theme" type="button" aria-label="Switch to light theme" title="Switch to light theme"><svg class="theme-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1M8 14v1M1 8h1M14 8h1M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1"/></svg><svg class="theme-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7Z"/></svg></button>
+</header>
+
+<!-- The thread on the left. look.js fills it from the sections below. -->
+<nav class="thread" aria-hidden="true"><div class="thread-line"><i id="thread-fill"></i></div><ol id="thread-nodes"></ol></nav>
+
+<main id="top">
+
+<section class="hero wrap">
+  <p class="kicker">WHAT THIS IS</p>
+  <h1>The claim,<br>in two lines.</h1>
+  <div class="hero-cols">
+    <p class="lede">What the page is about, in three sentences.</p>
+    <p class="lede dim">A page follows one thing. Here it is <b class="plate">THING-1</b>.</p>
+  </div>
+</section>
+
+<section class="step wrap" id="s1" data-name="First">
+  <header class="step-head">
+    <p class="kicker"><span class="num">01</span>First</p>
+    <h2>A section makes a claim.</h2>
+    <p>A paragraph or two that lead to the figure.</p>
+  </header>
+  <figure class="fig">
+    <div class="fig-bar"><span>What the figure shows</span><span class="grow"></span><span class="key">A note</span></div>
+    <div class="pad"><p>The figure.</p></div>
+  </figure>
+  <p class="after">What the reader should have seen in it.</p>
+</section>
+
+<section class="step wrap" id="s2" data-name="Second">
+  <header class="step-head">
+    <p class="kicker"><span class="num">02</span>Second</p>
+    <h2>The next one builds on it.</h2>
+    <p>And so on.</p>
+  </header>
+</section>
+
+<section class="end wrap">
+  <h2>The claim again.</h2>
+  <p>Where to go from here.</p>
+  <p class="ways"><a class="go" href="#top">Back to the top</a></p>
+</section>
+
+</main>
+
+<!-- The status line: what is being followed, and where. -->
+<footer class="status">
+  <span class="followed"><i></i>THING-1</span>
+  <span class="cell" id="st-section">Following</span>
+  <span class="grow"></span>
+  <span class="cell" id="st-count">00 / 02</span>
+</footer>
+
+<script src="https://vlust.github.io/look/look.js"></script>
+<!-- <script src="page.js"></script>   its figures, built on window.Look -->
+</body>
+</html>

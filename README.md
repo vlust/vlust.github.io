@@ -1,6 +1,7 @@
-# public
+# vlust.github.io
 
-What I publish. For now that is a blog, and the look every page of it wears.
+What I publish, served at <https://vlust.github.io/>. For now that is a blog,
+and the look every page of it wears.
 
 ```
 index.html                     the list of what is written
@@ -9,6 +10,7 @@ look/                          the look, shared by every page
   look.css                     tokens, type, the page, figures, code, the small pieces
   look.js                      theme, thread, status line, code renderer, helpers
   index.html                   the reference page: every piece once, with its classes
+  starter.html                 an empty page in the look, for another project
   fonts/  icon.svg
 ```
 
@@ -36,6 +38,29 @@ A page uses it like this:
 <script src="post.js"></script>              <!-- its figures, on window.Look -->
 ```
 
+### In another project
+
+The look is served from this site, so another project links it and keeps no
+copy. Fonts come with the stylesheet.
+
+```html
+<link rel="stylesheet" href="https://vlust.github.io/look/look.css">
+...
+<script src="https://vlust.github.io/look/look.js"></script>
+```
+
+`look/starter.html` is a whole page with the top bar, the thread and the status
+line in place: copy it and fill it in.
+
+That address always serves the latest look. Releases are tagged `look-v1`,
+`look-v2` and so on. A project that must not change loads a tag instead, or
+copies the `look/` folder:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vlust/vlust.github.io@look-v1/look/look.css">
+<script src="https://cdn.jsdelivr.net/gh/vlust/vlust.github.io@look-v1/look/look.js"></script>
+```
+
 Two rules keep pages looking like one system:
 
 - **Each colour has one job.** Lime is what is followed. Orange and blue are the
@@ -54,5 +79,14 @@ Add the post to `index.html`.
 The numbers in the first post are not made up: `blog/testing-infrastructure/lake.py`
 builds the DuckLake they come from (`uv run --with duckdb lake.py`).
 
-Fonts: Hanken Grotesk and Red Hat Mono, both under the SIL Open Font License
-(`look/fonts/`).
+## Publishing
+
+GitHub Pages serves the `main` branch as it is; there is no build. What is on
+`main` is live, so a draft is written on a branch.
+
+## License
+
+- Code, the look included: [MIT](LICENSE).
+- Text and figures of the posts: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Fonts: Hanken Grotesk and Red Hat Mono, both under the SIL Open Font License
+  (`look/fonts/`).
