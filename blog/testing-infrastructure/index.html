@@ -147,19 +147,25 @@
   </figure>
   <p class="after">Live, the cursor is now. In history the cursor is yours, and the sequence shows the step it sits in. Move it into the fill and you see why FV-201 is open. Click a step and the cursor goes there.</p>
   <div class="step-head mid">
-    <p>The rest of this page has two parts. Control first, then data.</p>
+    <p>The rest of this page has two parts. Control first, then data. The run record connects them.</p>
   </div>
   <nav class="route" aria-label="The rest of the page">
     <div>
       <p class="label"><i class="sw or"></i>Part one · Control</p>
-      <a href="#s3"><b>03</b><span>Code first</span><small>The test is text, and so is the bench</small></a>
-      <a href="#s4"><b>04</b><span>Sequences</span><small>Manual steps and automation, in one record</small></a>
-      <a href="#s5"><b>05</b><span>The whole stack</span><small>Every layer yours, every layer versioned</small></a>
+      <a href="#s3"><b>03</b><span>Code first</span><small>The sequence and the bench, at one commit</small></a>
+      <a href="#s4"><b>04</b><span>Sequences</span><small>Every step, manual or automated</small></a>
+      <a href="#s5"><b>05</b><span>The whole stack</span><small>A version for every layer</small></a>
+    </div>
+    <div class="seam">
+      <p class="label"><i class="sw run"></i>The run record</p>
+      <p class="id"><b class="plate">FILL-0412</b></p>
+      <dl><dt>sequence</dt><dd>a41c9e2</dd><dt>steps</dt><dd>5, each with start and end</dd><dt>stack</dt><dd>8 layers, 8 versions</dd></dl>
+      <p class="says">Control writes it.<br>Data keeps it.</p>
     </div>
     <div>
       <p class="label"><i class="sw bl"></i>Part two · Data</p>
-      <a href="#s6"><b>06</b><span>Metadata</span><small>What turns a number into a measurement</small></a>
-      <a href="#s7"><b>07</b><span>The lake</span><small>Queryable minutes after the test, in one SQL</small></a>
+      <a href="#s6"><b>06</b><span>Metadata</span><small>The record, attached to every number</small></a>
+      <a href="#s7"><b>07</b><span>The lake</span><small>Every run, behind one query</small></a>
     </div>
     <div class="both">
       <p class="label"><i class="sw run"></i>Both</p>
@@ -175,7 +181,7 @@
   <header class="step-head">
     <p class="kicker"><span class="num">03</span>Code first</p>
     <h2>The test is code. So is the bench.</h2>
-    <p>Software teams have made this move before. They stopped clicking servers together in a console and described them in text that is reviewed, versioned and applied. They call it infrastructure as code. A test bench needs the same move: its channels and its limits are text in a repository, and so are its sequences. Here that is an analogy. In section 05 it stops being one.</p>
+    <p>Software teams have made this move before. They stopped clicking servers together in a console and described them in text that is reviewed, versioned and applied. They call it infrastructure as code. A test bench needs the same move: its channels and its limits are text in a repository, and so are its sequences.</p>
     <p>The first thing it gives you is traceability. The full configuration of the control system is version controlled, and its hash is in the metadata of the data. Being able to trace back the exact sequence you ran for a specific test is crucial for trusted test results.</p>
   </header>
   <figure class="fig" id="fig-trace">
@@ -207,6 +213,7 @@
   </figure>
   <p class="after">The point is flexibility. A rule like "never open the fill and the vent together" can be a linter, written on the day I need it. If I trust my engineers, I don't write it at all. A GUI has to be developed and maintained either way, however well my engineers program.</p>
   <p class="after big">A GUI has one level of abstraction, the one its maker chose. With code you pick your own, and you move it when the team has learned something.</p>
+  <p class="instead"><b>What I often see instead</b>A great control system, but a proprietary one. When the team wants to scale it to other use cases or build abstraction on top of it, it is bound by the vendor.</p>
 </section>
 
 <!-- ───────────────────────────── 04 ───────────────────────────── -->
@@ -232,6 +239,7 @@
   </figure>
   <p class="after">Go from left to right. One step at a time stops waiting for a person and is done by the sequence. The run record keeps the same five steps all the way, each with its start and its end. So a manual run shows up in the view of section 02 the same way an automated one does.</p>
   <p class="after big">Writing a sequence does not mean that everything has to be automated. The format does not change with more or less automation.</p>
+  <p class="instead"><b>What I often see instead</b>Manual steps are always recorded outside of the sequence. Or the team is stuck with sequences in Excel, where they can't even add a wait for a condition. They are boxed in, and afraid of more complex sequences, because they think they would have to automate everything.</p>
   <div class="step-head mid">
     <p><a href="https://docs.synnaxlabs.com/reference/control/arc">Synnax</a> is very close here. Their sequence language Arc is a very elegant solution. It is event based: if a value changes, it triggers a task.</p>
     <p>The only thing missing is a nice visual render of the running sequence. I see that more as something that accelerates adoption than as a core feature which is needed long term. Authoring should stay in code.</p>
@@ -275,6 +283,7 @@
     <dl class="counts" id="stack-counts"></dl>
   </figure>
   <p class="after">When a result changes, the cause is in one of these layers. You can only find it in the ones you can see.</p>
+  <p class="instead"><b>What I often see instead</b>A control system where nothing about it can be traced in the data, and where every feature and every integration depends on the vendor.</p>
   <div class="step-head mid">
     <p>None of this has to happen in one go. A vendor driver is fine as long as I can read its configuration as text. The one I can't read is the first to be replaced.</p>
     <p><a href="https://github.com/qitechgmbh/control">QiTech</a> from Germany is showing that it is possible to write modern software for industrial automation hardware. Their machines use standard EtherCAT terminals from Beckhoff and WAGO. The drivers for those terminals, the runtime and the interface are their own, written in Rust and open source. The operating system underneath is NixOS.</p>
@@ -306,6 +315,7 @@
     </div>
   </figure>
   <p class="after">The last question is the one you actually have. It needs every layer.</p>
+  <p class="instead"><b>What I often see instead</b>People happily live in a world where files in folders are fine. Then comparing all runs of one firmware means loading the metadata of every file, after asking someone where the files are.</p>
 </section>
 
 <!-- ───────────────────────────── 07 ───────────────────────────── -->
@@ -329,6 +339,7 @@
     </div>
   </figure>
   <p class="after">This is why data lakes are the industry standard for large data.</p>
+  <p class="instead"><b>What I often see instead</b>A single InfluxDB instance or a ClickHouse database put on top of the data, and that is called a day. Or a great storage system that is completely detached from the control system.</p>
   <div class="step-head mid">
     <p>My current favourite is <a href="https://ducklake.select/">DuckLake</a>. The catalog is a plain SQL database, the data is Parquet files, and the engine is DuckDB. DuckDB has been working for years on making SQL good for time series, so the two fit perfectly. I have also not found another system that is this easy to set up. I have not tried everything, so I could be wrong.</p>
     <p>And this is where the metadata pays off. Measurements and metadata sit in the same lake, behind the same SQL. Take a real question. How many watt-hours does the supply PS-1 deliver during the fill step, counting only the time it draws more than 0.1 A, across all runs where the test article had a certain firmware version?</p>
