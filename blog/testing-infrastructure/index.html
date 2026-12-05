@@ -29,10 +29,11 @@
     <a href="#s1">Two tools</a>
     <a href="#s2">One view</a>
     <a href="#s3">Code first</a>
-    <a href="#s4">Whole stack</a>
-    <a href="#s5">Metadata</a>
-    <a href="#s6">The lake</a>
-    <a href="#s7">Agents</a>
+    <a href="#s4">Sequences</a>
+    <a href="#s5">Whole stack</a>
+    <a href="#s6">Metadata</a>
+    <a href="#s7">The lake</a>
+    <a href="#s8">Agents</a>
   </nav>
   <a class="source in" href="../../index.html">All writing</a>
   <button id="theme" type="button" aria-label="Switch to light theme" title="Switch to light theme"><svg class="theme-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1M8 14v1M1 8h1M14 8h1M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1"/></svg><svg class="theme-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7Z"/></svg></button>
@@ -152,16 +153,17 @@
     <div>
       <p class="label"><i class="sw or"></i>Part one · Control</p>
       <a href="#s3"><b>03</b><span>Code first</span><small>The test is text, and so is the bench</small></a>
-      <a href="#s4"><b>04</b><span>The whole stack</span><small>Every layer yours, every layer versioned</small></a>
+      <a href="#s4"><b>04</b><span>Sequences</span><small>Manual steps and automation, in one record</small></a>
+      <a href="#s5"><b>05</b><span>The whole stack</span><small>Every layer yours, every layer versioned</small></a>
     </div>
     <div>
       <p class="label"><i class="sw bl"></i>Part two · Data</p>
-      <a href="#s5"><b>05</b><span>Metadata</span><small>What turns a number into a measurement</small></a>
-      <a href="#s6"><b>06</b><span>The lake</span><small>Queryable minutes after the test, in one SQL</small></a>
+      <a href="#s6"><b>06</b><span>Metadata</span><small>What turns a number into a measurement</small></a>
+      <a href="#s7"><b>07</b><span>The lake</span><small>Queryable minutes after the test, in one SQL</small></a>
     </div>
     <div class="both">
       <p class="label"><i class="sw run"></i>Both</p>
-      <a href="#s7"><b>07</b><span>Agents</span><small>What all of it adds up to</small></a>
+      <a href="#s8"><b>08</b><span>Agents</span><small>What all of it adds up to</small></a>
     </div>
   </nav>
 </section>
@@ -173,7 +175,7 @@
   <header class="step-head">
     <p class="kicker"><span class="num">03</span>Code first</p>
     <h2>The test is code. So is the bench.</h2>
-    <p>Software teams have made this move before. They stopped clicking servers together in a console and described them in text that is reviewed, versioned and applied. They call it infrastructure as code. A test bench needs the same move: its channels and its limits are text in a repository, and so are its sequences. Here that is an analogy. In the next section it stops being one.</p>
+    <p>Software teams have made this move before. They stopped clicking servers together in a console and described them in text that is reviewed, versioned and applied. They call it infrastructure as code. A test bench needs the same move: its channels and its limits are text in a repository, and so are its sequences. Here that is an analogy. In section 05 it stops being one.</p>
     <p>The first thing it gives you is traceability. The full configuration of the control system is version controlled, and its hash is in the metadata of the data. Being able to trace back the exact sequence you ran for a specific test is crucial for trusted test results.</p>
   </header>
   <figure class="fig" id="fig-trace">
@@ -208,9 +210,38 @@
 </section>
 
 <!-- ───────────────────────────── 04 ───────────────────────────── -->
-<section class="step wrap" id="s4" data-name="The whole stack">
+<section class="step wrap" id="s4" data-name="Sequences">
   <header class="step-head">
-    <p class="kicker"><span class="num">04</span>The whole stack</p>
+    <p class="kicker"><span class="num">04</span>Sequences</p>
+    <h2>Sequences are king.</h2>
+    <p>Not only for automation, but also for manual steps. A sequence can consist of only manual steps, and every manual step is just a step that waits for the operator to acknowledge it.</p>
+    <p>This gives me three things. Full traceability, as far as that is possible, even for manual steps and standard operating procedures. A natural way to integrate automation step by step, once the manual steps are trusted enough. And manual steps that sit next to the data, the same as an automated sequence.</p>
+  </header>
+  <figure class="fig" id="fig-manual">
+    <div class="fig-bar"><span>The fill test, from a procedure to automation</span><span class="grow"></span>
+      <div class="seg" id="manual-stage" role="group" aria-label="How much is automated">
+        <button type="button" data-stage="0" aria-pressed="true">All manual</button>
+        <button type="button" data-stage="1">Fill automated</button>
+        <button type="button" data-stage="2">All automated</button>
+      </div></div>
+    <div class="fig-body split">
+      <div class="file"><p class="file-name" id="manual-name"></p><pre class="code" id="manual-code"></pre></div>
+      <div class="file"><p class="file-name">The run record<span>written by the sequencer</span></p><div class="tbl-scroll pad"><table class="tbl" id="manual-record"></table></div></div>
+    </div>
+    <dl class="counts" id="manual-counts"></dl>
+  </figure>
+  <p class="after">Go from left to right. One step at a time stops waiting for a person and is done by the sequence. The run record keeps the same five steps all the way, each with its start and its end. So a manual run shows up in the view of section 02 the same way an automated one does.</p>
+  <p class="after big">Writing a sequence does not mean that everything has to be automated. The format does not change with more or less automation.</p>
+  <div class="step-head mid">
+    <p><a href="https://docs.synnaxlabs.com/reference/control/arc">Synnax</a> is very close here. Their sequence language Arc is a very elegant solution. It is event based: if a value changes, it triggers a task.</p>
+    <p>The only thing missing is a nice visual render of the running sequence. I see that more as something that accelerates adoption than as a core feature which is needed long term. Authoring should stay in code.</p>
+  </div>
+</section>
+
+<!-- ───────────────────────────── 05 ───────────────────────────── -->
+<section class="step wrap" id="s5" data-name="The whole stack">
+  <header class="step-head">
+    <p class="kicker"><span class="num">05</span>The whole stack</p>
     <h2>Own the stack, down to the driver.</h2>
     <p>Sequences, runtime, drivers, recorder, data platform. When all of it is yours, three things become possible.</p>
     <p>The first is what this page is about. A control platform and a data platform can only be as closely related as section 02 needs them to be if one team shapes both.</p>
@@ -252,11 +283,11 @@
 </section>
 
 <!-- ──────────────────────── Part two · Data ──────────────────────── -->
-<!-- ───────────────────────────── 05 ───────────────────────────── -->
-<section class="step wrap" id="s5" data-name="Metadata">
+<!-- ───────────────────────────── 06 ───────────────────────────── -->
+<section class="step wrap" id="s6" data-name="Metadata">
   <p class="part"><i class="sw bl"></i><b>Part two · Data</b>Where a run goes, and what you can ask of it.</p>
   <header class="step-head">
-    <p class="kicker"><span class="num">05</span>Metadata</p>
+    <p class="kicker"><span class="num">06</span>Metadata</p>
     <h2>Without metadata, a measurement is a number.</h2>
     <p>Metadata is just as important as the measurements. Without it they are useless. And tracking it needs to start as early as possible, because nobody can add afterwards what was never written down.</p>
     <p>We already covered the metadata of the automation system itself. The same goes for the device under test, its firmware and hardware version, the hardware of the test bench, and so on.</p>
@@ -277,10 +308,10 @@
   <p class="after">The last question is the one you actually have. It needs every layer.</p>
 </section>
 
-<!-- ───────────────────────────── 06 ───────────────────────────── -->
-<section class="step wrap" id="s6" data-name="The lake">
+<!-- ───────────────────────────── 07 ───────────────────────────── -->
+<section class="step wrap" id="s7" data-name="The lake">
   <header class="step-head">
-    <p class="kicker"><span class="num">06</span>The lake</p>
+    <p class="kicker"><span class="num">07</span>The lake</p>
     <h2>The lake (and why I love DuckLake).</h2>
     <p>Data should arrive in the data lake basically immediately. I want to wait a couple of minutes at most after a test before I can start my analysis. So the recorder writes a file every few seconds while the test runs, and when the last step ends most of the run is already there.</p>
     <p>Why a lake and not a time series database? A classic time series database keeps its data on the disks of the machines that compute. There is only so much storage I can have on one machine, so with enough data I need a cluster of many machines, for ClickHouse and the like. Compute grows with the size of the data. Not as fast as storage, but it grows.</p>
@@ -337,10 +368,10 @@
   <p class="after big">With DuckLake, SQL is the one interface, and it sits directly on top of the stored files. I need almost no tooling of my own in between.</p>
 </section>
 
-<!-- ───────────────────────────── 07 ───────────────────────────── -->
-<section class="step wrap" id="s7" data-name="Agents">
+<!-- ───────────────────────────── 08 ───────────────────────────── -->
+<section class="step wrap" id="s8" data-name="Agents">
   <header class="step-head">
-    <p class="kicker"><span class="num">07</span>Agents</p>
+    <p class="kicker"><span class="num">08</span>Agents</p>
     <blockquote>None of this was made for agents.<br><em>All of it is what an agent needs.</em></blockquote>
     <p>Everything above was for a small team that wants to trust its results. But look at what an agent gets. The sequences are text it can read and change. Every run names the commit of everything that produced it. And the interface is lean: DuckDB, just SQL. The whole schema, time series and metadata, can be explored freely through that one interface.</p>
     <p>It is the same as on the <a href="https://vlust.github.io/pathfinder/#s10">Pathfinder page</a>. It is agent-native because it is good.</p>
@@ -367,7 +398,7 @@
   <span class="followed"><i></i>FILL-0412</span>
   <span class="cell" id="st-section">Following</span>
   <span class="grow"></span>
-  <span class="cell" id="st-count">00 / 07</span>
+  <span class="cell" id="st-count">00 / 08</span>
 </footer>
 
 <script src="../../look/look.js"></script>

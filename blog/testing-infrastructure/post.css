@@ -145,3 +145,7 @@ h1 { font-size:clamp(44px,8.4vw,118px); }
 #fig-agent .ln.good { stroke:var(--run-fill); } #fig-agent .key.good { fill:var(--run-fill); }
 #fig-agent .ln.bad { stroke:var(--fault); } #fig-agent .key.bad { fill:var(--fault); }
 :root[data-theme=light] #fig-agent .ln.good { stroke:#7c9a00; } :root[data-theme=light] #fig-agent .key.good { fill:#7c9a00; }
+
+/* 04: the sequence beside its run record. */
+#fig-manual .counts dd { font-size:22px; }
+#fig-manual .tbl td { padding-top:11px; padding-bottom:11px; }

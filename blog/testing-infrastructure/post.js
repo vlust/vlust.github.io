@@ -218,7 +218,7 @@ ${gridl(Y1(0), 0)}${gridl(Y1(5), 5)}${gridl(Y1(10), 10)}${gridl(Y2(0), 0)}${grid
   /* ── 03 Code first ──────────────────────────────────────────────── */
   {
     const runs = [
-      { id: "FILL-0398", at: "2026-11-04 10:12", commit: "5d20b1c", to: "6.0", hold: 10, expect: false, marks: {}, since: "the first run of this sequence" },
+      { id: "FILL-0398", at: "2026-11-04 10:12", commit: "5d20b1c", to: "6.0", hold: 10, expect: false, marks: {}, since: "the first automated run" },
       { id: "FILL-0404", at: "2026-11-20 17:00", commit: "9be02d7", to: "8.0", hold: 10, expect: false, marks: { to: "chg" }, since: "fill to 8 bar, not 6" },
       { id: "FILL-0412", at: "2026-11-29 09:00", commit: "a41c9e2", to: "8.0", hold: 20, expect: true, marks: { hold: "chg", expect: "add" }, since: "hold for 20 s, not 10, and a pass criterion" },
     ];
@@ -322,7 +322,47 @@ ${gridl(Y1(0), 0)}${gridl(Y1(5), 5)}${gridl(Y1(10), 10)}${gridl(Y2(0), 0)}${grid
     showLevel(0);
   }
 
-  /* ── 04 The whole stack ─────────────────────────────────────────── */
+  /* ── 04 Sequences ───────────────────────────────────────────────── */
+  {
+    /* The same five steps at three stages. A step waits for the operator
+       until it is trusted; then the sequence does it. `auto` says which
+       steps the sequence does at each stage. */
+    const steps = [
+      { name: "power_on", ask: "Switch on PS-1.", s: [41, 5], does: ["[[o:ps1.write(ON)]]", "wait(5)"] },
+      { name: "fill", ask: "Open FV-201. Close it at 8 bar.", s: [34, 20],
+        does: ["[[o:fv201.write(OPEN)]]", "wait_until(lambda: [[b:pt100.read()]] > 8.0, timeout=60)", "[[o:fv201.write(CLOSED)]]", "wait(2)"] },
+      { name: "hold", ask: "Wait 20 s. Drop under 0.3 bar?", s: [36, 20],
+        does: ["p0 = [[b:pt100.read()]]", "wait(20)", 'expect(p0 - [[b:pt100.read()]] < 0.3, "tank holds pressure")'] },
+      { name: "vent", ask: "Open VV-202 until the tank is empty.", s: [31, 10],
+        does: ["[[o:vv202.write(OPEN)]]", "wait_until(lambda: [[b:pt100.read()]] < 0.2, timeout=30)", "[[o:vv202.write(CLOSED)]]"] },
+      { name: "power_off", ask: "Switch off PS-1.", s: [12, 5], does: ["[[o:ps1.write(OFF)]]"] },
+    ];
+    const stages = [
+      { auto: [0, 0, 0, 0, 0], note: "every step waits for the operator" },
+      { auto: [0, 1, 0, 0, 0], note: "the fill is trusted, so the sequence does it" },
+      { auto: [1, 1, 1, 1, 1], note: "as it ran for FILL-0412" },
+    ];
+    const clock = s => `09:${pad2(Math.floor(s / 60))}:${pad2(s % 60)}`;
+    function show(i) {
+      const now = stages[i].auto, before = i ? stages[i - 1].auto : now;
+      $("#manual-name").innerHTML = `tests/fill_test.py<span>${stages[i].note}</span>`;
+      code($("#manual-code"), ["def fill_test():", ...steps.flatMap((st, k) => [
+        `    with step("${st.name}"):`,
+        ...(now[k] ? st.does.map(l => [`        ${l}`, { cls: before[k] ? "" : "add" }]) : [`        wait_for_ack("${st.ask}")`]),
+      ])], 8);
+      let t = 0;
+      $("#manual-record").innerHTML = `<tr><th>Step</th><th>Done by</th><th>Start</th><th>End</th></tr>` + steps.map((st, k) => {
+        const a = t; t += st.s[now[k]];
+        return `<tr class="${now[k] !== before[k] ? "flip" : ""}"><td><b>${st.name}</b></td><td>${now[k] ? '<span class="by other">sequence</span>' : '<span class="by">operator, acknowledged</span>'}</td><td>${clock(a)}</td><td>${clock(t)}</td></tr>`;
+      }).join("");
+      const n = now.reduce((x, y) => x + y, 0);
+      $("#manual-counts").innerHTML = `<div><dt>Steps in the run record</dt><dd>5 of 5</dd></div><div><dt>Acknowledged by the operator</dt><dd>${5 - n}</dd></div><div><dt>Done by the sequence</dt><dd>${n}</dd></div>`;
+    }
+    group($("#manual-stage"), d => show(+d.stage));
+    show(0);
+  }
+
+  /* ── 05 The whole stack ─────────────────────────────────────────── */
   {
     const doc = [
       ["PT-100", "K3 · EL3054 · ch 1", "4–20 mA", "0–16 bar"],
@@ -385,7 +425,7 @@ ${gridl(Y1(0), 0)}${gridl(Y1(5), 5)}${gridl(Y1(10), 10)}${gridl(Y2(0), 0)}${grid
     showStack(1);
   }
 
-  /* ── 05 Metadata ────────────────────────────────────────────────── */
+  /* ── 06 Metadata ────────────────────────────────────────────────── */
   {
     const layers = [
       { say: "A number.", ask: null, lines: ["value       8.02"] },
@@ -422,7 +462,7 @@ ${gridl(Y1(0), 0)}${gridl(Y1(5), 5)}${gridl(Y1(10), 10)}${gridl(Y2(0), 0)}${grid
     }, 0.6);
   }
 
-  /* ── 06 The lake ────────────────────────────────────────────────────
+  /* ── 07 The lake ────────────────────────────────────────────────────
      An illustrative model: a database node carries 8 TB and computes
      whether asked or not. A lake stores in one place, and each engineer
      who asks brings a DuckDB. */
@@ -443,7 +483,7 @@ ${gridl(Y1(0), 0)}${gridl(Y1(5), 5)}${gridl(Y1(10), 10)}${gridl(Y2(0), 0)}${grid
     draw();
   }
 
-  /* ── 06 The lake: one query ───────────────────────────────────────────────────
+  /* ── 07 The lake: one query ───────────────────────────────────────────────────
      What lake.py printed. The queries here are the ones it runs. */
   {
     const WH = {
@@ -529,7 +569,7 @@ ${gridl(Y1(0), 0)}${gridl(Y1(5), 5)}${gridl(Y1(10), 10)}${gridl(Y2(0), 0)}${grid
     ]);
   }
 
-  /* ── 07 Agents ──────────────────────────────────────────────────── */
+  /* ── 08 Agents ──────────────────────────────────────────────────── */
   {
     const run = (id, wh, hw, hot) => `${id}  ${wh}  1.4.0  a41c9e2  ${hot ? `<mark>${hw}</mark>` : hw}`;
     /* The plot the agent makes: the supply current over the fill step, for
